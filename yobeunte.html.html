@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Yobenté - Damay Dem</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+.form-container{
+
+max-width:600px;
+margin:50px auto;
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+
+}
+
+input,select{
+
+width:100%;
+padding:15px;
+margin-bottom:20px;
+border:1px solid #ccc;
+border-radius:10px;
+
+}
+
+button{
+
+width:100%;
+padding:15px;
+background:#ff7b00;
+color:white;
+border:none;
+border-radius:10px;
+font-size:18px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="form-container">
+
+<h1>📦 Service Yobenté</h1>
+
+<form action="yobeunte.php.php" method="POST">
+
+<input type="text"
+name="nom"
+placeholder="Nom expéditeur"
+required>
+
+<input type="text"
+name="telephone"
+placeholder="Téléphone"
+required>
+
+<input type="text"
+name="destination"
+placeholder="Destination"
+required>
+
+<select name="type_colis">
+
+<option>Bagage</option>
+
+<option>Document</option>
+
+<option>Colis</option>
+
+<option>Marchandise</option>
+
+</select>
+
+<input type="text"
+name="poids"
+placeholder="Poids du colis">
+
+<select name="bus">
+
+<option>Mini Bus</option>
+
+<option>Bus Climatisé</option>
+
+<option>Ndiaga Ndiaye VIP</option>
+
+</select>
+
+<button type="submit">
+
+Envoyer le colis
+
+</button>
+
+</form>
+
+</div>
+
+</body>
+
+</html>

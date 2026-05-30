@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Login</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+background:linear-gradient(to right,#0d6efd,#4dabf7);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.box{
+background:white;
+padding:40px;
+border-radius:20px;
+width:100%;
+max-width:400px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.logo{
+text-align:center;
+margin-bottom:20px;
+}
+
+.logo img{
+width:90px;
+height:90px;
+border-radius:50%;
+object-fit:cover;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<div class="logo">
+
+<img src="logo.jpeg">
+
+</div>
+
+<h2 class="text-center text-primary mb-4">
+👨‍💼 Admin
+</h2>
+
+<form action="admin-login.php.php" method="POST">
+
+<div class="mb-3">
+
+<label>Email admin</label>
+
+<input type="email"
+name="email"
+class="form-control"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label>Mot de passe</label>
+
+<input type="password"
+name="mot_de_passe"
+class="form-control"
+required>
+
+</div>
+
+<button type="submit" class="btn btn-primary w-100">
+Connexion
+</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

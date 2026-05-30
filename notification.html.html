@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Notifications - Damay Dem</title>
+
+<style>
+
+body{
+font-family:Arial;
+text-align:center;
+padding:50px;
+background:#f5f7fa;
+}
+
+button{
+padding:15px 30px;
+background:#0d6efd;
+color:white;
+border:none;
+border-radius:10px;
+font-size:18px;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🔔 Notifications Damay Dem</h1>
+
+<p>Recevoir les alertes du trajet</p>
+
+<button onclick="activerNotification()">
+Activer les notifications
+</button>
+
+<script>
+
+function activerNotification(){
+
+Notification.requestPermission().then(permission => {
+
+if(permission === "granted"){
+
+new Notification("🚍 Damay Dem", {
+
+body:"Notifications activées avec succès"
+
+});
+
+}
+
+});
+
+}
+
+setTimeout(() => {
+
+if(Notification.permission === "granted"){
+
+new Notification("🚌 Bus proche", {
+
+body:"Votre bus arrive dans 10 minutes"
+
+});
+
+}
+
+}, 10000);
+
+</script>
+
+</body>
+</html>

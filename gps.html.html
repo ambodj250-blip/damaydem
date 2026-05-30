@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GPS Temps Réel - Damay Dem</title>
+
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+}
+
+header{
+background:#0d6efd;
+color:white;
+padding:15px;
+text-align:center;
+font-size:24px;
+font-weight:bold;
+}
+
+#map{
+height:90vh;
+width:100%;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+🚌 Suivi GPS Temps Réel - Damay Dem
+</header>
+
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+
+var map = L.map('map').setView([14.7167, -17.4677], 9);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+
+attribution:'© OpenStreetMap'
+
+}).addTo(map);
+
+var busIcon = L.icon({
+
+iconUrl:'https://cdn-icons-png.flaticon.com/512/61/61231.png',
+
+iconSize:[40,40]
+
+});
+
+async function chargerGPS(){
+
+const response = await fetch('gps_data.php');
+
+const data = await response.json();
+
+marker.setLatLng([data.latitude, data.longitude]);
+
+map.panTo([data.latitude, data.longitude]);
+
+}
+
+setInterval(chargerGPS, 5000);
+
+var marker = L.marker(trajet[0], {
+icon:busIcon
+}).addTo(map);
+
+marker.bindPopup("🚍 Bus Damay Dem");
+
+var i = 0;
+
+setInterval(function(){
+
+i++;
+
+if(i >= trajet.length){
+
+i = 0;
+
+}
+
+marker.setLatLng(trajet[i]);
+
+map.panTo(trajet[i]);
+
+}, 3000);
+
+L.polyline(trajet, {
+color:'blue'
+}).addTo(map);
+
+</script>
+
+</body>
+</html>
